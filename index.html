@@ -1,0 +1,182 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ورشة التوصيلات الكهربائية</title>
+<meta name="claude:search" content="محاكي توصيلات كهربائية منزلية بالعربية للهاتف مع مؤثرات صوتية. يصل المتعلم الأسلاك ويشغّل ويتحقق: مفاتيح، ذهاب وإياب، تليريبتور، مينيتري، مأخذ، مفتاح ذكي، مضخة، كاميرا، إنترفون. Electrical wiring simulator.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e9ec;--p:#fff;--t:#17212b;--b:#f4f5f6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a20;--p:#202932;--t:#eef2f5;--b:#c9d0d6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141a20;--p:#202932;--t:#eef2f5;--b:#c9d0d6;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,sans-serif}
+main{max-width:520px;margin:auto;padding:8px}
+button,select{font:700 14px Cairo,sans-serif;border:0;border-radius:8px;padding:8px 10px;background:var(--p);color:var(--t)}
+select{width:100%;margin-bottom:6px}
+svg{width:100%;background:var(--b);border-radius:12px;direction:ltr;display:block;touch-action:manipulation}
+svg text{font:700 10px Cairo,sans-serif;fill:#17212b;text-anchor:middle}
+#msg{background:var(--p);border-radius:10px;padding:8px 10px;margin:6px 0;line-height:1.7}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f2b705"><link rel="icon" href="icon-192.png"></head><body><main>
+<select id="list" aria-label="التمرين"></select>
+<svg id="S" viewBox="0 0 360 500"></svg>
+<div id="msg" aria-live="polite"></div>
+<nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button></nav>
+<p><small>رسم مبسط للتعلم. لا تنفّذ على الشبكة دون كهربائي مؤهل.</small></p>
+</main><script>
+// device: [type,id,row,name,terminals]
+const src=['src','s',0,'التغذية','L N PE'],lamp=(id='h',n='مصباح')=>['lamp',id,1,n,'a b'];
+const X=[
+['مفتاح عادي (simple allumage)',[src,['sw','a',0,'مفتاح','L 1'],lamp()],'s.L-a.L a.1-h.a s.N-h.b'],
+['مفتاح مزدوج (double allumage)',[src,['dsw','a',0,'مفتاح مزدوج','L 1 2'],lamp('h','مصباح 1'),lamp('g','مصباح 2')],'s.L-a.L a.1-h.a a.2-g.a s.N-h.b s.N-g.b'],
+['ذهاب وإياب (va-et-vient)',[src,['way','a',0,'مفتاح 1','C 1 2'],['way','b',0,'مفتاح 2','C 1 2'],lamp()],'s.L-a.C a.1-b.1 a.2-b.2 b.C-h.a s.N-h.b'],
+['ثلاثة أماكن (permutateur)',[src,['way','a',0,'ذهاب 1','C 1 2'],['inv','i',0,'عاكس','1 2 3 4'],['way','b',0,'ذهاب 2','C 1 2'],lamp()],'s.L-a.C a.1-i.1 a.2-i.2 i.3-b.1 i.4-b.2 b.C-h.a s.N-h.b'],
+['التيليريبتور (télérupteur)',[src,['push','p',0,'زر 1','1 2'],['push','o',0,'زر 2','1 2'],['tele','t',1,'تيليريبتور','A1 A2 1 2'],lamp()],'s.L-p.1 s.L-o.1 p.2-t.A1 o.2-t.A1 s.N-t.A2 s.L-t.1 t.2-h.a s.N-h.b'],
+['المينيتري (minuterie)',[src,['push','p',0,'زر 1','1 2'],['push','o',0,'زر 2','1 2'],['timer','t',1,'مينيتري','A1 A2 1 2'],lamp()],'s.L-p.1 s.L-o.1 p.2-t.A1 o.2-t.A1 s.N-t.A2 s.L-t.1 t.2-h.a s.N-h.b'],
+['مأخذ كهربائي (prise 2P+T)',[src,['sock','k',1,'مأخذ','L N E']],'s.L-k.L s.N-k.N s.PE-k.E'],
+['مفتاح ذكي (Wi-Fi)',[src,['smart','z',0,'مفتاح ذكي','L N O'],lamp()],'s.L-z.L s.N-z.N z.O-h.a s.N-h.b'],
+['مضخة الماء بكونتاكتور',[src,['brk','q',0,'قاطع','L N l n'],['cont','k',0,'كونتاكتور','1 3 5 A1 A2'],['relay','r',1,'حراري','1 2 3 95 96'],['sel','c',1,'يدوي 0 آلي','C M A'],['float','f',1,'عوامة','1 2'],['motor','m',1,'مضخة','L N E']],'s.L-q.L s.N-q.N q.l-k.1 r.1-k.3 r.2-m.L q.n-k.5 r.3-m.N s.PE-m.E q.l-r.95 r.96-c.C c.M-k.A1 c.A-f.1 f.2-k.A1 q.n-k.A2'],
+['كاميرا مراقبة 12V',[src,['psu','v',0,'محول 12V','L N + -'],['cam','w',1,'كاميرا','+ -']],'s.L-v.L s.N-v.N v.+-w.+ v.--w.-'],
+['إنترفون بالفيديو (مبسط)',[src,['psu','v',0,'تغذية','L N + -'],['mon','n',0,'الشاشة الداخلية','+ - 1 2 S'],['panel','e',1,'اللوحة الخارجية','1 2 S'],['lock','d',1,'قفل الباب','a b']],'s.L-v.L s.N-v.N v.+-n.+ v.--n.- n.1-e.1 n.2-e.2 n.S-d.a v.--d.b']];
+const sw=(id='a')=>['sw',id,0,'مفتاح','L 1'],btn=(id,n)=>['push',id,0,n,'1 2'],bk=['brk','q',0,'قاطع','L N l n'],
+sock=(id,n)=>['sock',id,1,n,'L N E'],two=(t,id,n)=>[t,id,1,n,'a b'],sen=n=>['smart','z',0,n,'L N O'],heat=n=>['heat','x',1,n,'L N E'],
+par=(a,b)=>`s.L-${a}.L s.N-${a}.N s.PE-${a}.E ${a}.L-${b}.L ${a}.N-${b}.N ${a}.E-${b}.E`,one='s.L-a.L a.1-h.a s.N-h.b';
+X.push(
+['جرس الباب',[src,btn('p','زر'),two('bell','h','جرس')],'s.L-p.1 p.2-h.a s.N-h.b'],
+['جرس بزرين',[src,btn('p','زر 1'),btn('o','زر 2'),two('bell','h','جرس')],'s.L-p.1 s.L-o.1 p.2-h.a o.2-h.a s.N-h.b'],
+['مفتاح ومصباح مع مأخذ',[src,sw(),lamp(),sock('k','مأخذ')],one+' s.L-k.L s.N-k.N s.PE-k.E'],
+['مأخذان على التوازي',[src,sock('k','مأخذ 1'),sock('j','مأخذ 2')],par('k','j')],
+['مصباحان بمفتاح واحد',[src,sw(),lamp('h','مصباح 1'),lamp('g','مصباح 2')],one+' a.1-g.a s.N-g.b'],
+['ذهاب وإياب بمصباحين',[src,['way','a',0,'مفتاح 1','C 1 2'],['way','b',0,'مفتاح 2','C 1 2'],lamp('h','مصباح 1'),lamp('g','مصباح 2')],'s.L-a.C a.1-b.1 a.2-b.2 b.C-h.a b.C-g.a s.N-h.b s.N-g.b'],
+['تيليريبتور بثلاثة أزرار',[src,btn('p','زر 1'),btn('o','زر 2'),btn('u','زر 3'),['tele','t',1,'تيليريبتور','A1 A2 1 2'],lamp()],'s.L-p.1 s.L-o.1 s.L-u.1 p.2-t.A1 o.2-t.A1 u.2-t.A1 s.N-t.A2 s.L-t.1 t.2-h.a s.N-h.b'],
+['مروحة الحمام مع الإنارة',[src,sw(),lamp(),two('fan','g','مروحة')],one+' a.1-g.a s.N-g.b'],
+['إنارة ومروحة كل بمفتاحه',[src,['dsw','a',0,'مفتاح مزدوج','L 1 2'],lamp(),two('fan','g','مروحة')],'s.L-a.L a.1-h.a a.2-g.a s.N-h.b s.N-g.b'],
+['كاشف الحركة',[src,sen('كاشف حركة'),lamp()],'s.L-z.L s.N-z.N z.O-h.a s.N-h.b'],
+['حساس الغسق (إنارة السطح)',[src,sen('حساس الغسق'),lamp('h','مصباح 1'),lamp('g','مصباح 2')],'s.L-z.L s.N-z.N z.O-h.a z.O-g.a s.N-h.b s.N-g.b'],
+['كاشف حركة مع تشغيل دائم',[src,sen('كاشف حركة'),sw(),lamp()],'s.L-z.L s.N-z.N z.O-h.a s.L-a.L a.1-h.a s.N-h.b'],
+['قاطع يحمي دارة الإنارة',[src,bk,sw(),lamp()],'s.L-q.L s.N-q.N q.l-a.L a.1-h.a q.n-h.b'],
+['سخان الماء بقاطع',[src,bk,heat('سخان الماء')],'s.L-q.L s.N-q.N q.l-x.L q.n-x.N s.PE-x.E'],
+['قاطع ومأخذان',[src,bk,sock('k','مأخذ 1'),sock('j','مأخذ 2')],'s.L-q.L s.N-q.N q.l-k.L q.n-k.N s.PE-k.E k.L-j.L k.N-j.N k.E-j.E']);
+const $=i=>document.getElementById(i);
+let ex=0,D,W=[],st={},pick=null,T={},mute=0,AC,was='',tm;
+const sol=()=>X[ex][2].split(' ').map(w=>{const i=w.search(/-(?=[a-z]\.)/);return[w.slice(0,i),w.slice(i+1)]});
+function solve(W,s){
+ let on={},find;
+ for(let n=0;n<4;n++){
+  const p={};find=a=>p[a]===undefined?a:(p[a]=find(p[a]));
+  const j=(a,b)=>{a=find(a);b=find(b);if(a!==b)p[a]=b};
+  W.forEach(w=>j(...w));
+  for(const[t,i]of D){const J=(a,b)=>j(i+'.'+a,i+'.'+b),v=s[i];
+   if(t==='sw'&&v)J('L',1);if(t==='dsw'){if(v&1)J('L',1);if(v&2)J('L',2)}
+   if(t==='way')J('C',v?2:1);if(t==='inv'){J(1,v?4:3);J(2,v?3:4)}
+   if(t==='push'&&v||(t==='tele'||t==='timer')&&v||t==='float'&&v)J(1,2);
+   if(t==='smart'&&v&&on[i])J('L','O');
+   if(t==='brk'&&v){J('L','l');J('N','n')}
+   if(t==='sel'&&v)J('C',v==1?'M':'A');
+   if(t==='relay'&&!v)J(95,96);
+   if(t==='cont'&&on[i]){j(i+'.1','r.1');j(i+'.3','r.2');j(i+'.5','r.3')}
+  }
+  var same=(a,b)=>find(a)===find(b);
+  const ac=(a,b)=>same(a,'s.L')&&same(b,'s.N')||same(a,'s.N')&&same(b,'s.L');
+  var short=same('s.L','s.N')||same('s.L','s.PE')||same('s.N','s.PE')||D.some(d=>d[0]==='psu'&&same(d[1]+'.+',d[1]+'.-'));
+  const next={};
+  for(const[t,i]of D){const q=x=>i+'.'+x;
+   if(t==='cont')next[i]=ac(q('A1'),q('A2'));
+   if(t==='smart'||t==='psu')next[i]=ac(q('L'),q('N'));}
+  if(short)for(const k in next)next[k]=false;
+  const stable=JSON.stringify(next)===JSON.stringify(on);on=next;if(stable)break;
+ }
+ const load={},dc=(a,b)=>on.v&&same(a,'v.+')&&same(b,'v.-');
+ for(const[t,i]of D){const q=x=>i+'.'+x,N=x=>same(q(x),'s.N'),L=x=>same(q(x),'s.L'),E=()=>same(q('E'),'s.PE');
+  if(t==='lamp'||t==='bell'||t==='fan')load[i]=[L('a')&&N('b')||N('a')&&L('b'),N('b')||N('a')];
+  if(t==='tele'||t==='timer')load[i]=[L('A1')&&N('A2')||N('A1')&&L('A2')];
+  if(t==='sock'||t==='motor'||t==='heat')load[i]=[L('L')&&N('N')&&E()];
+  if(t==='cam'||t==='mon')load[i]=[dc(q('+'),q('-'))];
+  if(t==='lock')load[i]=[same(q('a'),'n.S')&&same(q('b'),'v.-')];
+  if(t==='panel')load[i]=[same(q(1),'n.1'),same(q(2),'n.2'),same(q(1),q(2))];
+ }
+ return{load,on,short,find};
+}
+function beep(f,d=.06,type='square',delay=0){if(mute)return;
+ AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();
+ const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+delay;
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+function clack(soft){if(mute)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();
+ const hit=(at,len,freq,vol,type)=>{const n=Math.ceil(AC.sampleRate*len),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.exp(-7*i/n);
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type=type;f.frequency.value=freq;g.gain.value=vol;
+  s.connect(f);f.connect(g);g.connect(AC.destination);s.start(AC.currentTime+at)};
+ hit(0,.012,3200,soft?.35:.7,'bandpass');hit(.014,.035,1500,soft?.4:.9,'bandpass');hit(.014,.06,350,soft?.5:1,'lowpass')}
+const R=(x,y,w,h,f,r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="#56616b"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#56616b"/>`;
+const tx=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
+function art(t,i,x,y,r){const v=st[i],on=r.load[i]?.[0]||r.on[i];
+ if(['sw','dsw','way','inv','smart','push'].includes(t)){let g=R(x-27,y,54,62,'url(#w)',9);
+  if(t==='push')return g+C(x,y+31,v?13:16,v?'#aab2ba':'url(#w)');
+  if(t==='dsw')return g+R(x-21,y+9,19,44,v&1?'#cfd5da':'#fff')+R(x+2,y+9,19,44,v&2?'#cfd5da':'#fff');
+  return g+R(x-18,y+9,36,44,v?'#cfd5da':'#fff')+C(x,y+(v?45:17),3,t==='smart'?(on?'#2d8cf0':'#e74c3c'):'#9aa4ad')+(t==='smart'?tx(x,y+35,X[ex][1].some(d=>d[1]===i&&d[3].startsWith('مفتاح'))?'Wi-Fi':'👁'):'')}
+ if(t==='lamp')return(on?`<circle cx="${x}" cy="${y+28}" r="34" fill="#ffe566" opacity=".55"/>`:'')+C(x,y+28,23,on?'#ffd21f':'url(#w)')+R(x-11,y+48,22,18,'#9ba5ae');
+ if(t==='bell')return C(x,y+30,24,on?'#ffd21f':'#c9a227')+tx(x,y+34,on?'♪♪':'🔔');
+ if(t==='fan')return C(x,y+31,28,'url(#w)')+`<path d="M${x} ${y+31}l-6 -22h12zM${x} ${y+31}l22 6l-6 11zM${x} ${y+31}l-16 17l-6-11z" fill="${on?'#2d8cf0':'#77828c'}"/>`;
+ if(t==='heat')return R(x-20,y,40,64,'url(#w)',14)+C(x,y+46,4,on?'#e74c3c':'#9aa4ad');
+ if(t==='sock')return R(x-30,y,60,62,'url(#w)',9)+C(x,y+31,23,'#e8ebee')+C(x-9,y+35,4,'#222')+C(x+9,y+35,4,'#222')+C(x,y+19,3,'#c9a227')+(on?tx(x,y+55,'⚡'):'');
+ if(t==='motor')return R(x-30,y+10,52,46,'#f2b705',10)+R(x-38,y+22,10,22,'#333')+C(x+24,y+33,14,on?'#2ecc71':'#333');
+ if(t==='cam')return R(x-24,y+8,44,28,'url(#w)',12)+C(x+16,y+22,11,'#222')+C(x+16,y+22,4,on?'#e74c3c':'#555')+R(x-10,y+36,8,22,'#9ba5ae');
+ if(t==='float')return R(x-16,y,32,62,v?'#2d8cf0':'#bcd9f5',12)+tx(x,y+34,v?'ON':'OFF');
+ if(t==='sel')return C(x,y+31,26,'#cfd5da')+`<rect x="${x-4}" y="${y+10}" width="8" height="42" rx="4" fill="#222" transform="rotate(${[0,-55,55][v]} ${x} ${y+31})"/>`;
+ if(t==='mon')return R(x-34,y,68,62,'#222')+R(x-28,y+6,56,42,on?'#4aa3df':'#3a434c')+C(x,y+55,3,'#2ecc71');
+ if(t==='panel')return R(x-22,y,44,64,'#9ba5ae')+C(x,y+16,8,'#222')+C(x,y+46,9,'url(#w)');
+ if(t==='lock')return R(x-18,y+8,36,48,'#c9a227')+tx(x,y+36,on?'مفتوح':'مغلق');
+ if(t==='brk')return R(x-30,y,60,62,'url(#w)')+R(x-20,y+(v?16:32),40,14,'#e8741e',3);
+ if(t==='relay')return R(x-30,y,60,62,'#e9e6dc')+C(x-12,y+26,11,'#2456a6')+R(x+4,y+18,18,18,v?'#555':'#d63031')+tx(x,y+54,v?'فاصل':'سليم');
+ return R(x-30,y,60,62,t==='src'?'#596570':'#323b44')+R(x-22,y+20,44,22,on?'#2ecc71':'#2456a6',3)+tx(x,y+35,{src:'220V',cont:'KM',psu:'12V',tele:'TL',timer:'⏱'}[t]||'')}
+function draw(){const r=solve(W,st);T={};
+ let g='<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5dade"/></linearGradient></defs>';
+ for(const row of[0,1]){const ds=D.filter(d=>d[2]===row),units=ds.map(d=>Math.max(3,d[4].split(' ').length)),sum=units.reduce((a,b)=>a+b,0);let x=0;
+  ds.forEach(([t,i,,name,terms],n)=>{const w=360*units[n]/sum,c=x+w/2,ts=terms.split(' ');x+=w;
+   g+=tx(c,row?488:14,name)+`<g data-d="${i}">${art(t,i,c,row?408:24,r)}</g>`;
+   ts.forEach((k,m)=>T[i+'.'+k]=[c+(m-(ts.length-1)/2)*Math.min(30,w/ts.length),row?382:112,row,t==='way'&&k==='C'?'L':k])})}
+ W.forEach((w,n)=>{const[x,y,a]=T[w[0]],[u,v,b]=T[w[1]],o=(n%7)*19;
+  const h=a===b?(a?352-o:142+o):y+(a?-60:60)+o/3,h2=a===b?h:v+(b?-60:60)-o/3;
+  const col=r.find(w[0])===r.find('s.N')?'#1667c2':r.find(w[0])===r.find('s.PE')?'#1e8a46':['#a5492a','#c0392b','#7b3fa0','#d9730d'][n%4];
+  const d=`M${x} ${y}C${x} ${h} ${u} ${h2} ${u} ${v}`;
+  g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="3"/><path data-w="${n}" d="${d}" fill="none" stroke="transparent" stroke-width="10"/>`});
+ for(const k in T){const[x,y,row,l]=T[k];g+=`<g data-n="${k}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="7" fill="${pick===k?'#f2b705':'#fff'}" stroke="#17212b" stroke-width="3"/></g>`+tx(x,row?y+22:y-12,l)}
+ $('S').innerHTML=g;
+ const now=Object.keys(r.load).filter(k=>r.load[k][0]&&D.some(d=>d[1]===k&&['bell','fan','heat','lamp','sock','motor','cam','mon','lock'].includes(d[0])));
+ if(now.some(k=>!was.includes(k+',')))[660,880].forEach((f,n)=>beep(f,.18,'sine',n*.09));
+ if(now.includes('m'))beep(70,.7,'sawtooth',.1);
+ was=now.join()+',';
+ if(r.short){$('msg').textContent='⚠️ قصر كهربائي! احذف السلك الأخير.';beep(110,.4,'sawtooth')}
+}
+const hint=()=>$('msg').textContent='المس طرفين لوصلهما، والمس السلك لحذفه، والمس الجهاز لتشغيله.';
+const save=()=>{try{localStorage.setItem('v2_'+ex,JSON.stringify(W))}catch(_){}};
+function load(n){ex=n;D=X[n][1];pick=null;was='';clearTimeout(tm);st={};D.forEach(d=>st[d[1]]=d[0]==='brk'?1:0);
+ try{W=JSON.parse(localStorage.getItem('v2_'+n))||[]}catch(_){W=[]}hint();draw()}
+$('S').onclick=e=>{const g=e.target.closest('[data-n],[data-w],[data-d]');if(!g)return;const d=g.dataset;hint();
+ if(d.n){beep(1200,.03);if(pick&&pick!==d.n){W.push([pick,d.n]);pick=null;save()}else pick=pick?null:d.n}
+ else if(d.w){W.splice(+d.w,1);save()}
+ else{const i=d.d,t=D.find(x=>x[1]===i)[0],n={sw:2,dsw:4,way:2,inv:2,push:2,sel:3,float:2,relay:2,brk:2,smart:2}[t];
+  if(!n)return;clack(t==='push');
+  if(t==='push'){const before=solve(W,st).load.t?.[0];st[i]=1;
+   if(!before&&solve(W,st).load.t?.[0]){
+    if(D.some(x=>x[0]==='tele'))st.t^=1;else{st.t=1;clearTimeout(tm);tm=setTimeout(()=>{st.t=0;beep(220);draw()},6000)}}
+   draw();setTimeout(()=>{st[i]=0;draw()},350);return}
+  st[i]=(st[i]+1)%n}
+ draw()};
+function check(){const keys=D.filter(d=>!['src','bell','fan','heat','lamp','sock','motor','cam','mon','panel','lock','psu','cont'].includes(d[0]));
+ const max={dsw:4,sel:3};let states=[{}];
+ keys.forEach(([t,i])=>states=states.flatMap(s=>Array.from({length:max[t]||2},(_,v)=>({...s,[i]:v}))));
+ const good=sol();let bad='';
+ for(const s of states){const a=solve(W,s);if(a.short){bad='يوجد قصر في إحدى الوضعيات.';break}
+  if(JSON.stringify(a.load)!==JSON.stringify(solve(good,s).load)){bad='السلوك غير صحيح في إحدى الوضعيات. راجع الطور والمحايد والأرضي.';break}}
+ $('msg').textContent=bad?'❌ '+bad:'✅ توصيل صحيح. أحسنت!';
+ (bad?[300,180]:[523,659,784]).forEach((f,n)=>beep(f,.2,'triangle',n*.12))}
+$('chk').onclick=check;
+$('undo').onclick=()=>{W.pop();save();hint();draw()};
+$('clr').onclick=()=>{W=[];pick=null;save();hint();draw()};
+$('solb').onclick=()=>{W=sol();pick=null;save();draw();$('msg').textContent='هذا حل ممكن. شغّل الأجهزة لتفهمه.'};
+$('mute').onclick=e=>{mute^=1;e.target.textContent=mute?'🔇 صامت':'🔊 الصوت'};
+X.forEach((x,n)=>$('list').add(new Option(x[0],n)));
+$('list').onchange=e=>load(+e.target.value);load(0);
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
