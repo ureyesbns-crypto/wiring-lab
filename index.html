@@ -20,7 +20,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 <select id="list" aria-label="التمرين"></select>
 <svg id="S" viewBox="0 0 360 500"></svg>
 <div id="msg" aria-live="polite"></div>
-<nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button></nav>
+<nav><a href="panel.html" style="font:700 14px Cairo,sans-serif;border-radius:8px;padding:8px 10px;background:#1677ff;color:#fff;text-decoration:none">🧰 لوحتي الحرة</a></nav><br><nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button></nav>
 <p><small>رسم مبسط للتعلم. لا تنفّذ على الشبكة دون كهربائي مؤهل.</small></p>
 </main><script>
 // device: [type,id,row,name,terminals]
@@ -56,6 +56,49 @@ X.push(
 ['قاطع يحمي دارة الإنارة',[src,bk,sw(),lamp()],'s.L-q.L s.N-q.N q.l-a.L a.1-h.a q.n-h.b'],
 ['سخان الماء بقاطع',[src,bk,heat('سخان الماء')],'s.L-q.L s.N-q.N q.l-x.L q.n-x.N s.PE-x.E'],
 ['قاطع ومأخذان',[src,bk,sock('k','مأخذ 1'),sock('j','مأخذ 2')],'s.L-q.L s.N-q.N q.l-k.L q.n-k.N s.PE-k.E k.L-j.L k.N-j.N k.E-j.E']);
+const km=(n='كونتاكتور')=>['km','m',0,n,'A1 A2 1 2'],way=(i,n)=>['way',i,0,n,'C 1 2'],dsw=['dsw','a',0,'مزدوج','L 1 2'],
+L1=(i,n)=>lamp(i,n),H=L1('h','مصباح 1'),G=L1('g','مصباح 2'),F=two('fan','g','مروحة'),B=two('bell','h','جرس'),
+K=sock('k','مأخذ 1'),J=sock('j','مأخذ 2'),tl=['tele','t',1,'تيليريبتور','A1 A2 1 2'],mn=['timer','t',1,'مينيتري','A1 A2 1 2'],
+two2=' s.N-h.b s.N-g.b',ws='s.L-a.C a.1-b.1 a.2-b.2 ',K3=(a,b,c)=>`${a}.${c}-${b}.${c}`,
+coil=x=>`${x} s.N-m.A2 `,ps='s.L-v.L s.N-v.N ',cam=(i,n)=>['cam',i,1,n,'+ -'],psu=['psu','v',0,'محول 12V','L N + -'],
+prot='s.L-q.L s.N-q.N ',pk=(a,b)=>`${a}.L-${b}.L ${a}.N-${b}.N ${a}.E-${b}.E `,sk=a=>`q.l-${a}.L q.n-${a}.N s.PE-${a}.E `;
+const add=(n,d,w)=>X.push([n,[src,...d],w.trim().replace(/ +/g,' ')]);
+add('إنارة الدرج بمينيتري وثلاثة أزرار',[btn('p','طابق 0'),btn('o','طابق 1'),btn('u','السطح'),mn,H,G],'s.L-p.1 s.L-o.1 s.L-u.1 p.2-t.A1 o.2-t.A1 u.2-t.A1 s.N-t.A2 s.L-t.1 t.2-h.a t.2-g.a'+two2);
+add('تيليريبتور بمصباحين',[btn('p','زر 1'),btn('o','زر 2'),tl,H,G],'s.L-p.1 s.L-o.1 p.2-t.A1 o.2-t.A1 s.N-t.A2 s.L-t.1 t.2-h.a t.2-g.a'+two2);
+add('كونتاكتور إنارة بمفتاح',[sw(),km(),H,G],'s.L-a.L '+coil('a.1-m.A1')+'s.L-m.1 m.2-h.a m.2-g.a'+two2);
+add('سخان الماء بساعة برمجة وكونتاكتور',[sw(),km(),heat('سخان')],'s.L-a.L '+coil('a.1-m.A1')+'s.L-m.1 m.2-x.L s.N-x.N s.PE-x.E');
+add('كونتاكتور بزر ضاغط (بلا إمساك)',[btn('p','زر'),km(),F],'s.L-p.1 '+coil('p.2-m.A1')+'s.L-m.1 m.2-g.a s.N-g.b');
+add('كونتاكتور بمفتاحي ذهاب وإياب',[way('a','مفتاح 1'),way('b','مفتاح 2'),km(),H],ws+coil('b.C-m.A1')+'s.L-m.1 m.2-h.a s.N-h.b');
+add('إنارة السطح بحساس وكونتاكتور',[sen('حساس الغسق'),km(),H,G],'s.L-z.L s.N-z.N '+coil('z.O-m.A1')+'s.L-m.1 m.2-h.a m.2-g.a'+two2);
+add('جرس بكونتاكتور مساعد',[btn('p','زر'),km('مرحّل'),B],'s.L-p.1 '+coil('p.2-m.A1')+'s.L-m.1 m.2-h.a s.N-h.b');
+add('مزدوج: مصباحان ومأخذ',[dsw,H,G,K],'s.L-a.L a.1-h.a a.2-g.a'+two2+' s.L-k.L s.N-k.N s.PE-k.E');
+add('ذهاب وإياب مع مأخذ',[way('a','مفتاح 1'),way('b','مفتاح 2'),H,K],ws+'b.C-h.a s.N-h.b s.L-k.L s.N-k.N s.PE-k.E');
+add('غرفة النوم: ثلاثة أماكن ومأخذ',[way('a','الباب'),['inv','i',0,'عاكس','1 2 3 4'],way('b','السرير'),H,K],'s.L-a.C a.1-i.1 a.2-i.2 i.3-b.1 i.4-b.2 b.C-h.a s.N-h.b s.L-k.L s.N-k.N s.PE-k.E');
+add('مفتاحان مستقلان لغرفتين',[sw(),sw('b'),H,G],'s.L-a.L s.L-b.L a.1-h.a b.1-g.a'+two2);
+add('مصباح شاهد مع سخان الماء',[sw(),L1('h','الشاهد'),heat('سخان')],'s.L-a.L a.1-h.a s.N-h.b a.1-x.L s.N-x.N s.PE-x.E');
+add('شفاط المطبخ ومأخذ',[sw(),F,K],'s.L-a.L a.1-g.a s.N-g.b s.L-k.L s.N-k.N s.PE-k.E');
+add('مفتاح ذكي مع مفتاح جداري',[['smart','z',0,'مفتاح ذكي','L N O'],sw(),H,G],'s.L-z.L s.N-z.N z.O-h.a s.L-a.L a.1-g.a'+two2);
+add('كاشفا حركة للممر',[['smart','z',0,'كاشف 1','L N O'],['smart','y',0,'كاشف 2','L N O'],H],'s.L-z.L s.N-z.N s.L-y.L s.N-y.N z.O-h.a y.O-h.a s.N-h.b');
+add('قاطع ودارة ذهاب وإياب',[bk,way('a','مفتاح 1'),way('b','مفتاح 2'),H],prot+'q.l-a.C a.1-b.1 a.2-b.2 b.C-h.a q.n-h.b');
+add('دارة المطبخ: ثلاثة مآخذ',[bk,K,J,sock('u','مأخذ 3')],prot+sk('k')+pk('k','j')+pk('j','u'));
+add('آلة الغسيل: قاطع ومأخذ',[bk,sock('k','الغسالة')],prot+sk('k'));
+add('المكيف مع مفتاح فصل',[bk,sw(),heat('المكيف')],prot+'q.l-a.L a.1-x.L q.n-x.N s.PE-x.E');
+add('كاميرتان على محول واحد',[psu,cam('w','كاميرا 1'),cam('y','كاميرا 2')],ps+'v.+-w.+ v.--w.- v.+-y.+ v.--y.-');
+add('محول بمفتاح تشغيل وكاميرا',[sw(),psu,cam('w','كاميرا')],'s.L-a.L a.1-v.L s.N-v.N v.+-w.+ v.--w.-');
+add('قفل كهربائي بزر خروج',[psu,btn('p','زر الخروج'),['lock','n',1,'القفل','a b']],ps+'v.+-p.1 p.2-n.a v.--n.b');
+add('مأخذ مقطوع بمفتاح',[sw(),sock('k','مأخذ')],'s.L-a.L a.1-k.L s.N-k.N s.PE-k.E');
+const mo=(i='u',n='محرك')=>['motor',i,1,n,'L N E'],mw=(a,i='u')=>`${a}-${i}.L s.N-${i}.N s.PE-${i}.E `;
+add('حديقة: نافورة بمفتاح',[sw(),mo('u','النافورة')],'s.L-a.L '+mw('a.1'));
+add('حديقة: مضخة السقي بكونتاكتور',[sw(),km(),mo('u','مضخة السقي')],'s.L-a.L '+coil('a.1-m.A1')+'s.L-m.1 '+mw('m.2'));
+add('حديقة: مأخذ خارجي محمي بقاطع',[bk,sock('k','مأخذ خارجي')],prot+sk('k'));
+add('حديقة: إنارة من الباب ومن الدار',[way('a','الباب'),way('b','الدار'),H,G],ws+'b.C-h.a b.C-g.a'+two2);
+add('صناعة: محرك بقاطع ومفتاح',[bk,sw(),mo()],prot+'q.l-a.L a.1-u.L q.n-u.N s.PE-u.E');
+add('صناعة: محرك مع مصباح إشارة',[sw(),km(),L1('h','إشارة'),mo()],'s.L-a.L '+coil('a.1-m.A1')+'s.L-m.1 m.2-h.a s.N-h.b '+mw('m.2'));
+add('صناعة: محرك بكونتاكتور من مكانين',[way('a','مفتاح 1'),way('b','مفتاح 2'),km(),mo()],ws+coil('b.C-m.A1')+'s.L-m.1 '+mw('m.2'));
+add('صناعة: محرك بزر تشغيل لحظي (jog)',[btn('p','زر JOG'),km(),mo()],'s.L-p.1 '+coil('p.2-m.A1')+'s.L-m.1 '+mw('m.2'));
+for(const[kind,name,label]of[['tele','دفتري: مونتاج التيليريبتور','T'],['timer','دفتري: مونتاج المينيتري','M']])
+ X.push([name,[src,['fuse','f',0,'F1','1 2'],['push','p',0,'m1','1 2'],['push','o',0,'m2','1 2'],['push','u',0,'m3','1 2'],[kind,'t',1,label,'A1 A2 1 2'],['lpe','h',1,'H1','a b E'],['lpe','g',1,'H2','a b E']],
+ 's.L-f.1 f.2-p.1 p.1-o.1 o.1-u.1 p.2-t.A1 o.2-t.A1 u.2-t.A1 s.N-t.A2 f.2-t.1 t.2-h.a h.a-g.a s.N-h.b s.N-g.b s.PE-h.E s.PE-g.E']);
 const $=i=>document.getElementById(i);
 let ex=0,D,W=[],st={},pick=null,T={},mute=0,AC,was='',tm;
 const sol=()=>X[ex][2].split(' ').map(w=>{const i=w.search(/-(?=[a-z]\.)/);return[w.slice(0,i),w.slice(i+1)]});
@@ -69,7 +112,9 @@ function solve(W,s){
    if(t==='sw'&&v)J('L',1);if(t==='dsw'){if(v&1)J('L',1);if(v&2)J('L',2)}
    if(t==='way')J('C',v?2:1);if(t==='inv'){J(1,v?4:3);J(2,v?3:4)}
    if(t==='push'&&v||(t==='tele'||t==='timer')&&v||t==='float'&&v)J(1,2);
+   if(t==='fuse')J(1,2);
    if(t==='smart'&&v&&on[i])J('L','O');
+   if(t==='km'&&on[i])J(1,2);
    if(t==='brk'&&v){J('L','l');J('N','n')}
    if(t==='sel'&&v)J('C',v==1?'M':'A');
    if(t==='relay'&&!v)J(95,96);
@@ -80,7 +125,7 @@ function solve(W,s){
   var short=same('s.L','s.N')||same('s.L','s.PE')||same('s.N','s.PE')||D.some(d=>d[0]==='psu'&&same(d[1]+'.+',d[1]+'.-'));
   const next={};
   for(const[t,i]of D){const q=x=>i+'.'+x;
-   if(t==='cont')next[i]=ac(q('A1'),q('A2'));
+   if(t==='cont'||t==='km')next[i]=ac(q('A1'),q('A2'));
    if(t==='smart'||t==='psu')next[i]=ac(q('L'),q('N'));}
   if(short)for(const k in next)next[k]=false;
   const stable=JSON.stringify(next)===JSON.stringify(on);on=next;if(stable)break;
@@ -88,10 +133,11 @@ function solve(W,s){
  const load={},dc=(a,b)=>on.v&&same(a,'v.+')&&same(b,'v.-');
  for(const[t,i]of D){const q=x=>i+'.'+x,N=x=>same(q(x),'s.N'),L=x=>same(q(x),'s.L'),E=()=>same(q('E'),'s.PE');
   if(t==='lamp'||t==='bell'||t==='fan')load[i]=[L('a')&&N('b')||N('a')&&L('b'),N('b')||N('a')];
+  if(t==='lpe')load[i]=[(L('a')&&N('b')||N('a')&&L('b'))&&E(),N('b')||N('a')];
   if(t==='tele'||t==='timer')load[i]=[L('A1')&&N('A2')||N('A1')&&L('A2')];
   if(t==='sock'||t==='motor'||t==='heat')load[i]=[L('L')&&N('N')&&E()];
   if(t==='cam'||t==='mon')load[i]=[dc(q('+'),q('-'))];
-  if(t==='lock')load[i]=[same(q('a'),'n.S')&&same(q('b'),'v.-')];
+  if(t==='lock')load[i]=[i==='n'?dc(q('a'),q('b')):same(q('a'),'n.S')&&same(q('b'),'v.-')];
   if(t==='panel')load[i]=[same(q(1),'n.1'),same(q(2),'n.2'),same(q(1),q(2))];
  }
  return{load,on,short,find};
@@ -111,14 +157,17 @@ const R=(x,y,w,h,f,r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=
 const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#56616b"/>`;
 const tx=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
 function art(t,i,x,y,r){const v=st[i],on=r.load[i]?.[0]||r.on[i];
+ if(t==='smart'&&!X[ex][1].some(d=>d[1]===i&&d[3].startsWith('مفتاح')))return C(x,y+31,30,'url(#w)')+C(x,y+31,21,'url(#gl)')+`<path d="M${x-21} ${y+31}h42M${x} ${y+10}v42M${x-15} ${y+16}q15 15 0 30M${x+15} ${y+16}q-15 15 0 30" fill="none" stroke="#8c9aa5"/>`+C(x,y+55,3,on?'#e74c3c':'#aab');
+ if(t==='src')return R(x-30,y,60,62,'url(#w)')+R(x-30,y,60,13,'#c0392b')+tx(x,y+27,'~220V')+R(x-14,y+34,28,20,'#323b44',3)+R(x-9,y+37,18,9,'#e8741e',2);
  if(['sw','dsw','way','inv','smart','push'].includes(t)){let g=R(x-27,y,54,62,'url(#w)',9);
   if(t==='push')return g+C(x,y+31,v?13:16,v?'#aab2ba':'url(#w)');
   if(t==='dsw')return g+R(x-21,y+9,19,44,v&1?'#cfd5da':'#fff')+R(x+2,y+9,19,44,v&2?'#cfd5da':'#fff');
   return g+R(x-18,y+9,36,44,v?'#cfd5da':'#fff')+C(x,y+(v?45:17),3,t==='smart'?(on?'#2d8cf0':'#e74c3c'):'#9aa4ad')+(t==='smart'?tx(x,y+35,X[ex][1].some(d=>d[1]===i&&d[3].startsWith('مفتاح'))?'Wi-Fi':'👁'):'')}
- if(t==='lamp')return(on?`<circle cx="${x}" cy="${y+28}" r="34" fill="#ffe566" opacity=".55"/>`:'')+C(x,y+28,23,on?'#ffd21f':'url(#w)')+R(x-11,y+48,22,18,'#9ba5ae');
+ if(t==='lamp'||t==='lpe')return(on?`<circle cx="${x}" cy="${y+28}" r="34" fill="#ffe566" opacity=".55"/>`:'')+`<path d="M${x-12} ${y+50}C${x-13} ${y+40} ${x-25} ${y+38} ${x-25} ${y+24}a25 25 0 0 1 50 0C${x+25} ${y+38} ${x+13} ${y+40} ${x+12} ${y+50}Z" fill="url(#${on?'lit':'gl'})" stroke="#7d8a94"/><path d="M${x-6} ${y+50}l-3-24 5 5 4-6 4 6 5-5-3 24" fill="none" stroke="${on?'#d35400':'#7d6a4a'}"/>`+R(x-12,y+49,24,17,'url(#m)',3)+`<path d="M${x-12} ${y+54}l24 3M${x-12} ${y+60}l24 3" stroke="#6d767e"/>`;
  if(t==='bell')return C(x,y+30,24,on?'#ffd21f':'#c9a227')+tx(x,y+34,on?'♪♪':'🔔');
  if(t==='fan')return C(x,y+31,28,'url(#w)')+`<path d="M${x} ${y+31}l-6 -22h12zM${x} ${y+31}l22 6l-6 11zM${x} ${y+31}l-16 17l-6-11z" fill="${on?'#2d8cf0':'#77828c'}"/>`;
  if(t==='heat')return R(x-20,y,40,64,'url(#w)',14)+C(x,y+46,4,on?'#e74c3c':'#9aa4ad');
+ if(t==='fuse')return R(x-13,y,26,62,'url(#w)')+R(x-6,y+9,12,44,'#e8e2d0',6)+`<path d="M${x} ${y+9}v44" stroke="#8a6d3b"/>`;
  if(t==='sock')return R(x-30,y,60,62,'url(#w)',9)+C(x,y+31,23,'#e8ebee')+C(x-9,y+35,4,'#222')+C(x+9,y+35,4,'#222')+C(x,y+19,3,'#c9a227')+(on?tx(x,y+55,'⚡'):'');
  if(t==='motor')return R(x-30,y+10,52,46,'#f2b705',10)+R(x-38,y+22,10,22,'#333')+C(x+24,y+33,14,on?'#2ecc71':'#333');
  if(t==='cam')return R(x-24,y+8,44,28,'url(#w)',12)+C(x+16,y+22,11,'#222')+C(x+16,y+22,4,on?'#e74c3c':'#555')+R(x-10,y+36,8,22,'#9ba5ae');
@@ -129,21 +178,26 @@ function art(t,i,x,y,r){const v=st[i],on=r.load[i]?.[0]||r.on[i];
  if(t==='lock')return R(x-18,y+8,36,48,'#c9a227')+tx(x,y+36,on?'مفتوح':'مغلق');
  if(t==='brk')return R(x-30,y,60,62,'url(#w)')+R(x-20,y+(v?16:32),40,14,'#e8741e',3);
  if(t==='relay')return R(x-30,y,60,62,'#e9e6dc')+C(x-12,y+26,11,'#2456a6')+R(x+4,y+18,18,18,v?'#555':'#d63031')+tx(x,y+54,v?'فاصل':'سليم');
- return R(x-30,y,60,62,t==='src'?'#596570':'#323b44')+R(x-22,y+20,44,22,on?'#2ecc71':'#2456a6',3)+tx(x,y+35,{src:'220V',cont:'KM',psu:'12V',tele:'TL',timer:'⏱'}[t]||'')}
+ return R(x-30,y,60,62,t==='src'?'#596570':'#323b44')+R(x-22,y+20,44,22,on?'#2ecc71':'#2456a6',3)+tx(x,y+35,{src:'220V',cont:'KM',km:'KM',psu:'12V',tele:'TL',timer:'⏱'}[t]||'')}
+// insulated conductor: shadow, rounded sheath, earth stripes, crimped ferrules
+const cable=(d,c,w,ends)=>{const L=(col,sw,extra='')=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" ${extra}/>`;
+ let g=L('#0003',w+1.5,'transform="translate(2 3)"')+L(c,w+.6)+L('#0007',w+.6)+L(c,w-1)+(c==='#2e9e4f'||c==='#1e8a46'?L('#f4d21f',w-1,'stroke-dasharray="7 7" style="stroke-linecap:butt"'):'')+L('#fff3',w*.5,'transform="translate(-.4 -.5)"')+L('#fff9',w*.16,'transform="translate(-.8 -1)"');
+ return g};
 function draw(){const r=solve(W,st);T={};
- let g='<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5dade"/></linearGradient></defs>';
+ let g='<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5dade"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#eef1f3"/><stop offset=".5" stop-color="#9aa3ab"/><stop offset="1" stop-color="#c9ced3"/></linearGradient><radialGradient id="br" cx=".35" cy=".3"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#a87b1f"/></radialGradient><radialGradient id="gl" cx=".38" cy=".3"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9c8d3"/></radialGradient><radialGradient id="lit" cx=".5" cy=".5"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ffe04a"/><stop offset="1" stop-color="#f29f05"/></radialGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dy="3" stdDeviation="2.5" flood-opacity=".28"/></filter></defs>';
  for(const row of[0,1]){const ds=D.filter(d=>d[2]===row),units=ds.map(d=>Math.max(3,d[4].split(' ').length)),sum=units.reduce((a,b)=>a+b,0);let x=0;
   ds.forEach(([t,i,,name,terms],n)=>{const w=360*units[n]/sum,c=x+w/2,ts=terms.split(' ');x+=w;
-   g+=tx(c,row?488:14,name)+`<g data-d="${i}">${art(t,i,c,row?408:24,r)}</g>`;
-   ts.forEach((k,m)=>T[i+'.'+k]=[c+(m-(ts.length-1)/2)*Math.min(30,w/ts.length),row?382:112,row,t==='way'&&k==='C'?'L':k])})}
+   if(['brk','cont','km','relay','tele','timer','psu'].includes(t))g+=R(c-w/2+2,row?428:44,w-4,20,'url(#m)',2);
+   g+=tx(c,row?488:14,name)+`<g data-d="${i}" filter="url(#sh)">${art(t,i,c,row?408:24,r)}</g>`;
+   ts.forEach((k,m)=>T[i+'.'+k]=[c+(m-(ts.length-1)/2)*Math.min(30,w/ts.length),row?382:112,row,t==='way'&&k==='C'?'L':(t==='tele'||t==='timer')&&(k==='1'||k==='2')?'1'+k:k])})}
  W.forEach((w,n)=>{const[x,y,a]=T[w[0]],[u,v,b]=T[w[1]],o=(n%7)*19;
   const h=a===b?(a?352-o:142+o):y+(a?-60:60)+o/3,h2=a===b?h:v+(b?-60:60)-o/3;
   const col=r.find(w[0])===r.find('s.N')?'#1667c2':r.find(w[0])===r.find('s.PE')?'#1e8a46':['#a5492a','#c0392b','#7b3fa0','#d9730d'][n%4];
   const d=`M${x} ${y}C${x} ${h} ${u} ${h2} ${u} ${v}`;
-  g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="3"/><path data-w="${n}" d="${d}" fill="none" stroke="transparent" stroke-width="10"/>`});
- for(const k in T){const[x,y,row,l]=T[k];g+=`<g data-n="${k}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="7" fill="${pick===k?'#f2b705':'#fff'}" stroke="#17212b" stroke-width="3"/></g>`+tx(x,row?y+22:y-12,l)}
+  g+=cable(d,col,4.8,[[x,y,h>y?1:-1],[u,v,h2>v?1:-1]])+`<path data-w="${n}" d="${d}" fill="none" stroke="transparent" stroke-width="10"/>`});
+ for(const k in T){const[x,y,row,l]=T[k];g+=`<g data-n="${k}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="8" fill="${pick===k?'#ff7a00':'url(#br)'}" stroke="#4a3b12" stroke-width="1.5"/><path d="M${x-4} ${y+4}l8-8" stroke="#4a3b12" stroke-width="2"/></g>`+tx(x,row?y+22:y-12,l)}
  $('S').innerHTML=g;
- const now=Object.keys(r.load).filter(k=>r.load[k][0]&&D.some(d=>d[1]===k&&['bell','fan','heat','lamp','sock','motor','cam','mon','lock'].includes(d[0])));
+ const now=Object.keys(r.load).filter(k=>r.load[k][0]&&D.some(d=>d[1]===k&&['lpe','bell','fan','heat','lamp','sock','motor','cam','mon','lock'].includes(d[0])));
  if(now.some(k=>!was.includes(k+',')))[660,880].forEach((f,n)=>beep(f,.18,'sine',n*.09));
  if(now.includes('m'))beep(70,.7,'sawtooth',.1);
  was=now.join()+',';
@@ -164,7 +218,7 @@ $('S').onclick=e=>{const g=e.target.closest('[data-n],[data-w],[data-d]');if(!g)
    draw();setTimeout(()=>{st[i]=0;draw()},350);return}
   st[i]=(st[i]+1)%n}
  draw()};
-function check(){const keys=D.filter(d=>!['src','bell','fan','heat','lamp','sock','motor','cam','mon','panel','lock','psu','cont'].includes(d[0]));
+function check(){const keys=D.filter(d=>!['fuse','lpe','km','src','bell','fan','heat','lamp','sock','motor','cam','mon','panel','lock','psu','cont'].includes(d[0]));
  const max={dsw:4,sel:3};let states=[{}];
  keys.forEach(([t,i])=>states=states.flatMap(s=>Array.from({length:max[t]||2},(_,v)=>({...s,[i]:v}))));
  const good=sol();let bad='';
@@ -177,6 +231,7 @@ $('undo').onclick=()=>{W.pop();save();hint();draw()};
 $('clr').onclick=()=>{W=[];pick=null;save();hint();draw()};
 $('solb').onclick=()=>{W=sol();pick=null;save();draw();$('msg').textContent='هذا حل ممكن. شغّل الأجهزة لتفهمه.'};
 $('mute').onclick=e=>{mute^=1;e.target.textContent=mute?'🔇 صامت':'🔊 الصوت'};
-X.forEach((x,n)=>$('list').add(new Option(x[0],n)));
+const cat=n=>/^دفتري/.test(n)?4:/^صناعة|كونتاكتور(?!.*(سخان|إنارة|جرس))/.test(n)&&!/^حديقة|مضخة الماء/.test(n)?2:/^حديقة|السطح|مضخة/.test(n)?1:/ذكي|كاشف|حساس|كاميرا|إنترفون|قفل|محول/.test(n)?3:0;
+$('list').innerHTML=['🏠 المنزل','🌿 الحديقة والسطح','🏭 الصناعة','📱 سمارت والمراقبة','📘 دروسي'].map((g,c)=>`<optgroup label="${g}">`+X.map((x,n)=>cat(x[0])===c?`<option value="${n}">${x[0].replace(/^(حديقة|صناعة|دفتري): /,'')}</option>`:'').join('')+'</optgroup>').join('');
 $('list').onchange=e=>load(+e.target.value);load(0);
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
