@@ -21,7 +21,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 <select id="list" aria-label="التمرين"></select>
 <svg id="S" viewBox="0 0 360 500"></svg>
 <div id="msg" aria-live="polite"></div>
-<nav><a href="panel.html" style="font:700 14px Cairo,sans-serif;border-radius:8px;padding:8px 10px;background:#1677ff;color:#fff;text-decoration:none">🧰 لوحتي الحرة</a></nav><br><nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button></nav>
+<nav><a href="panel.html" style="font:700 14px Cairo,sans-serif;border-radius:8px;padding:8px 10px;background:#1677ff;color:#fff;text-decoration:none">🧰 لوحتي الحرة</a> <a href="tools.html" style="font:700 14px Cairo,sans-serif;border-radius:8px;padding:8px 10px;background:#0f8a6c;color:#fff;text-decoration:none">🧮 حاسبة ورموز</a></nav><br><nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button><button id="fault">🔧 أعطال</button><button id="exam">⏱ امتحان</button></nav>
 <p><small>رسم مبسط للتعلم. لا تنفّذ على الشبكة دون كهربائي مؤهل.</small></p>
 <details id="lex"><summary>📖 القاموس · Lexique</summary><input id="q" type="search" placeholder="ابحث · Rechercher" aria-label="بحث" oninput="for(const e of document.querySelectorAll('.lx'))e.hidden=!e.textContent.toLowerCase().includes(this.value.toLowerCase())"><div class="lx"><p dir="ltr" lang="fr"><b>Disjoncteur divisionnaire (MCB)</b><br>Coupe automatiquement le circuit en cas de surcharge ou de court-circuit.</p><small>القاطع الآلي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Interrupteur différentiel</b><br>Protège les personnes en coupant le courant lorsqu’il détecte une fuite vers la terre.</p><small>القاطع التفاضلي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Parafoudre (SPD)</b><br>Protège l’installation contre les surtensions, notamment dues à la foudre.</p><small>مانع الصواعق</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Fusible</b><br>Élément qui fond pour interrompre un courant trop élevé.</p><small>المنصهر</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Interrupteur simple allumage</b><br>Commande un ou plusieurs points lumineux depuis un seul endroit.</p><small>مفتاح عادي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Double allumage</b><br>Commande deux circuits d’éclairage séparés depuis un seul endroit.</p><small>مفتاح مزدوج</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Va-et-vient</b><br>Commande un éclairage depuis deux endroits différents.</p><small>ذهاب وإياب</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Permutateur</b><br>Se place entre deux va-et-vient pour ajouter un point de commande.</p><small>العاكس</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Bouton-poussoir</b><br>Ferme le contact seulement pendant qu’on appuie dessus.</p><small>الزر الضاغط</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Télérupteur</b><br>Change d’état à chaque impulsion, commandé par plusieurs boutons-poussoirs.</p><small>التيليريبتور</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Minuterie</b><br>Allume l’éclairage puis l’éteint automatiquement après une durée réglée.</p><small>المينيتري</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Contacteur</b><br>Appareil commandé par une bobine qui ferme ou ouvre un circuit de puissance.</p><small>الكونتاكتور</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Relais thermique</b><br>Protège un moteur contre les surcharges.</p><small>المرحّل الحراري</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Prise de courant 2P+T</b><br>Permet de brancher un appareil avec la phase, le neutre et la terre.</p><small>المأخذ مع الأرضي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Phase (L)</b><br>Conducteur qui amène le courant.</p><small>الطور</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Neutre (N)</b><br>Conducteur de retour du courant, de couleur bleue.</p><small>المحايد</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Terre (PE)</b><br>Conducteur vert et jaune qui évacue les courants de défaut.</p><small>الأرضي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Tableau électrique</b><br>Coffret qui regroupe les appareils de protection et de commande.</p><small>اللوحة الكهربائية</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Rail DIN</b><br>Barre métallique sur laquelle on fixe les appareils modulaires.</p><small>سكة DIN</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Schéma développé</b><br>Représente le fonctionnement du circuit sans respecter la position réelle des appareils.</p><small>المخطط المفصل</small></div></details></main><script>
 // device: [type,id,row,name,terminals]
@@ -195,6 +195,7 @@ function draw(){const r=solve(W,st);T={};
   const h=a===b?(a?352-o:142+o):y+(a?-60:60)+o/3,h2=a===b?h:v+(b?-60:60)-o/3;
   const col=r.find(w[0])===r.find('s.N')?'#1667c2':r.find(w[0])===r.find('s.PE')?'#1e8a46':['#a5492a','#c0392b','#7b3fa0','#d9730d'][n%4];
   const d=`M${x} ${y}C${x} ${h} ${u} ${h2} ${u} ${v}`;
+  if(wrong.includes(n))g+=`<path d="${d}" fill="none" stroke="#ff1744" stroke-width="12" opacity=".55"/>`;
   g+=cable(d,col,4.8,[[x,y,h>y?1:-1],[u,v,h2>v?1:-1]])+`<path data-w="${n}" d="${d}" fill="none" stroke="transparent" stroke-width="10"/>`});
  for(const k in T){const[x,y,row,l]=T[k];g+=`<g data-n="${k}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="8" fill="${pick===k?'#ff7a00':'url(#br)'}" stroke="#4a3b12" stroke-width="1.5"/><path d="M${x-4} ${y+4}l8-8" stroke="#4a3b12" stroke-width="2"/></g>`+tx(x,row?y+22:y-12,l)}
  $('S').innerHTML=g;
@@ -204,7 +205,7 @@ function draw(){const r=solve(W,st);T={};
  was=now.join()+',';
  if(r.short){$('msg').textContent='⚠️ قصر كهربائي! احذف السلك الأخير.';beep(110,.4,'sawtooth')}
 }
-const hint=()=>$('msg').textContent='المس طرفين لوصلهما، والمس السلك لحذفه، والمس الجهاز لتشغيله.';
+const hint=()=>{wrong=[];$('msg').textContent='المس طرفين لوصلهما، والمس السلك لحذفه، والمس الجهاز لتشغيله.'};
 const save=()=>{try{localStorage.setItem('v2_'+ex,JSON.stringify(W))}catch(_){}};
 function load(n){ex=n;D=X[n][1];pick=null;was='';clearTimeout(tm);st={};D.forEach(d=>st[d[1]]=d[0]==='brk'?1:0);
  try{W=JSON.parse(localStorage.getItem('v2_'+n))||[]}catch(_){W=[]}hint();draw()}
@@ -219,14 +220,44 @@ $('S').onclick=e=>{const g=e.target.closest('[data-n],[data-w],[data-d]');if(!g)
    draw();setTimeout(()=>{st[i]=0;draw()},350);return}
   st[i]=(st[i]+1)%n}
  draw()};
-function check(){const keys=D.filter(d=>!['fuse','lpe','km','src','bell','fan','heat','lamp','sock','motor','cam','mon','panel','lock','psu','cont'].includes(d[0]));
+function verdict(){const keys=D.filter(d=>!['fuse','lpe','km','src','bell','fan','heat','lamp','sock','motor','cam','mon','panel','lock','psu','cont'].includes(d[0]));
  const max={dsw:4,sel:3};let states=[{}];
  keys.forEach(([t,i])=>states=states.flatMap(s=>Array.from({length:max[t]||2},(_,v)=>({...s,[i]:v}))));
  const good=sol();let bad='';
  for(const s of states){const a=solve(W,s);if(a.short){bad='يوجد قصر في إحدى الوضعيات.';break}
   if(JSON.stringify(a.load)!==JSON.stringify(solve(good,s).load)){bad='السلوك غير صحيح في إحدى الوضعيات. راجع الطور والمحايد والأرضي.';break}}
- $('msg').textContent=bad?'❌ '+bad:'✅ توصيل صحيح. أحسنت!';
- (bad?[300,180]:[523,659,784]).forEach((f,n)=>beep(f,.2,'triangle',n*.12))}
+ return bad}
+let wrong=[],exam=null;
+const say=t=>$('msg').textContent=t,rnd=n=>Math.random()*n|0;
+// compare wired groups with the model answer and name the first mistake
+function why(){const uf=L=>{const P={},f=a=>P[a]===undefined?a:f(P[a]);L.forEach(([a,b])=>{a=f(a);b=f(b);if(a!==b)P[a]=b});return f};
+ const good=sol(),u=uf(W),g=uf(good),name=k=>{const[i,t]=[k.slice(0,k.indexOf('.')),k.slice(k.indexOf('.')+1)];return D.find(d=>d[1]===i)[3]+' ('+t+')'},
+ kind=k=>g(k)===g('s.N')?'المحايد':g(k)===g('s.PE')?'الأرضي':g(k)===g('s.L')?'الطور':'التحكم';
+ const x=W.findIndex(([a,b])=>g(a)!==g(b));
+ if(x>=0){wrong=[x];const[a,b]=W[x];return`السلك المظلل بالأحمر خاطئ: يربط ${name(a)} (${kind(a)}) مع ${name(b)} (${kind(b)}).`}
+ const m=good.find(([a,b])=>u(a)!==u(b));
+ return m?`ينقص سلك ${kind(m[0])}: بين ${name(m[0])} و ${name(m[1])}.`:''}
+function check(){const bad=verdict();
+ (bad?[300,180]:[523,659,784]).forEach((f,n)=>beep(f,.2,'triangle',n*.12));
+ if(exam)return answer(!bad);
+ if(!bad){wrong=[];draw();return say('✅ توصيل صحيح. أحسنت!')}
+ const w=why();draw();say('❌ '+bad+(w?' '+w:''))}
+// fault finding: start from a correct circuit, then break one wire
+function fault(){if(exam)return;const keys=Object.keys(T);
+ for(let k=0;k<60;k++){W=sol();const i=rnd(W.length);if(rnd(2))W.splice(i,1);else{const t=keys[rnd(keys.length)];if(t===W[i][0])continue;W[i]=[W[i][0],t]}
+  if(verdict())break}
+ pick=null;wrong=[];save();draw();say('🔧 في هذه الدارة عطل واحد. شغّلها، اكتشفه، أصلحه ثم اضغط تحقق.')}
+// exam: five random exercises, no solution and no hints
+function question(){const n=exam.q[exam.i];$('list').value=n;load(n);W=[];draw();say(`⏱ امتحان: السؤال ${exam.i+1} من 5. صل الدارة ثم اضغط تحقق (محاولة واحدة).`)}
+function endExam(){exam=null;$('solb').hidden=$('fault').hidden=false;$('exam').textContent='⏱ امتحان'}
+function answer(ok){const e=exam;if(e.wait)return;e.score+=ok;e.wait=1;say(ok?'✅ صحيح':'❌ خطأ');
+ setTimeout(()=>{if(exam!==e)return;e.wait=0;if(++e.i<5)return question();
+  const t=Math.round((Date.now()-e.t)/1000);let best=0;try{best=+localStorage.getItem('best')||0;localStorage.setItem('best',Math.max(best,e.score))}catch(_){}
+  endExam();say(`انتهى الامتحان: ${e.score}/5 في ${Math.floor(t/60)} د ${t%60} ث. أفضل نقطة: ${Math.max(best,e.score)}/5`)},1500)}
+$('fault').onclick=fault;
+$('exam').onclick=()=>{if(exam){endExam();return say('أُلغي الامتحان.')}
+ const q=[];while(q.length<5){const n=rnd(X.length);if(!q.includes(n))q.push(n)}
+ exam={q,i:0,score:0,t:Date.now()};$('solb').hidden=$('fault').hidden=true;$('exam').textContent='✖ إلغاء';question()};
 $('chk').onclick=check;
 $('undo').onclick=()=>{W.pop();save();hint();draw()};
 $('clr').onclick=()=>{W=[];pick=null;save();hint();draw()};
@@ -234,5 +265,5 @@ $('solb').onclick=()=>{W=sol();pick=null;save();draw();$('msg').textContent='ه�
 $('mute').onclick=e=>{mute^=1;e.target.textContent=mute?'🔇 صامت':'🔊 الصوت'};
 const cat=n=>/^دفتري/.test(n)?4:/^صناعة|كونتاكتور(?!.*(سخان|إنارة|جرس))/.test(n)&&!/^حديقة|مضخة الماء/.test(n)?2:/^حديقة|السطح|مضخة/.test(n)?1:/ذكي|كاشف|حساس|كاميرا|إنترفون|قفل|محول/.test(n)?3:0;
 $('list').innerHTML=['🏠 المنزل','🌿 الحديقة والسطح','🏭 الصناعة','📱 سمارت والمراقبة','📘 دروسي'].map((g,c)=>`<optgroup label="${g}">`+X.map((x,n)=>cat(x[0])===c?`<option value="${n}">${x[0].replace(/^(حديقة|صناعة|دفتري): /,'')}</option>`:'').join('')+'</optgroup>').join('');
-$('list').onchange=e=>load(+e.target.value);load(0);
+$('list').onchange=e=>{if(exam)endExam();load(+e.target.value)};load(0);
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>

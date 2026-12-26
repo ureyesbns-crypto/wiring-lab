@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>حاسبة ورموز</title>
+<style>
+:root{--bg:#e6e9ec;--p:#fff;--t:#17212b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141a20;--p:#202932;--t:#eef2f5;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+main{max-width:520px;margin:auto;padding:8px}
+section{background:var(--p);border-radius:12px;padding:10px;margin:8px 0}
+h2{font-size:17px;margin:0 0 6px}
+input,select,button,a{font:inherit;border-radius:8px;border:1px solid #8d979f;background:var(--p);color:var(--t);padding:6px 10px;text-decoration:none}
+label{display:flex;justify-content:space-between;gap:8px;margin:5px 0;align-items:center}
+label>*{width:48%;box-sizing:border-box}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sym{text-align:center;font-size:12px;border:1px solid #8884;border-radius:8px;padding:4px}
+svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+#quiz{text-align:center}#quiz button{display:block;width:100%;margin:4px 0}
+</style></head><body><main>
+<a href="index.html">← التمارين</a>
+<section><h2>🧮 حاسبة الكهربائي</h2>
+<label>القدرة (W)<input id="P" type="number" value="2000" min="0"></label>
+<label>الشبكة<select id="U"><option value="230">أحادي 230V</option><option value="400">ثلاثي 400V</option></select></label>
+<label>معامل القدرة cos φ<input id="F" type="number" value="1" step="0.05" min="0.1" max="1"></label>
+<label>طول الكابل (m)<input id="L" type="number" value="20" min="0"></label>
+<label>نوع الدارة<select id="K"><option value="5">مآخذ وأجهزة</option><option value="3">إنارة</option></select></label>
+<div id="res" aria-live="polite"></div>
+<small>تقدير للتعلم (نحاس، قيم مبسطة من NF C 15-100). المقطع الفعلي يحدده أيضاً أسلوب التمديد والحرارة، فليراجعه كهربائي مؤهل.</small></section>
+<section><h2>📝 اختبار الرموز</h2><div id="quiz"></div></section>
+<section><h2>🔣 الرموز · Symboles</h2><div id="grid"></div></section>
+</main><script>
+const $=i=>document.getElementById(i);
+function calc(){const P=+$('P').value,U=+$('U').value,F=Math.min(1,+$('F').value||1),L=+$('L').value,max=+$('K').value,tri=U===400,I=P/(U*F*(tri?Math.sqrt(3):1));
+ const table=[[1.5,16],[2.5,20],[4,25],[6,32],[10,50],[16,63]],light=max===3;
+ const fit=table.find(([s,a])=>a>=I&&(light||s>=2.5)&&(tri?Math.sqrt(3):2)*.0225*L*I*F/s/U*100<=max);
+ if(!(P>0))return $('res').textContent='أدخل القدرة.';
+ if(!fit)return $('res').innerHTML=`<b>I = ${I.toFixed(1)} A</b><br>خارج حدود هذه الحاسبة. استشر مختصاً.`;
+ const[s,a]=fit,breaker=[10,16,20,25,32,40,50,63].find(x=>x>=I&&x<=a),dU=(tri?Math.sqrt(3):2)*.0225*L*I*F/s/U*100;
+ $('res').innerHTML=`<b>التيار: ${I.toFixed(1)} A<br>المقطع: ${s} mm²<br>القاطع: ${breaker} A<br>هبوط التوتر: ${dU.toFixed(2)}% (الحد ${max}%)</b>`}
+for(const i of['P','U','F','L','K'])$(i).oninput=calc;calc();
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const S=[['Lampe','مصباح',C(32,32,18)+'M19 19l26 26M45 19l-26 26'],['Bouton-poussoir (plan)','زر ضاغط في التصميم',C(32,32,18)+C(32,32,9)],['Contact ouvert (NO)','تماس مفتوح','M32 4v18M16 22l16 24M32 46v14'],['Contact fermé (NC)','تماس مغلق','M32 4v18h14M46 16L32 46M32 46v14'],
+['Disjoncteur','قاطع آلي','M32 4v18M27 17l10 10M37 17l-10 10M16 24l16 22M32 46v14'],['Fusible','منصهر','M32 4v56M22 16h20v32H22z'],['Bobine','وشيعة','M32 4v18M16 22h32v20H16zM32 42v18'],['Télérupteur (plan)','تيليريبتور','M10 16h44v32H10zM20 40h12V24h12'],
+['Minuterie (bobine)','وشيعة مينيتري','M18 12h28v40H18zM18 34h28M18 34l28 18M46 34L18 52'],['Terre','أرضي','M32 8v24M14 32h36M21 42h22M27 52h10'],['Moteur','محرك',C(32,32,22)+'M22 42V22l10 12 10-12v20'],['Prise avec terre','مأخذ مع أرضي','M12 36a20 20 0 0 1 40 0M32 16V6M20 16h24M32 36v22']];
+const sv=d=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${d}"/></svg>`;
+$('grid').innerHTML=S.map(([f,a,d])=>`<div class="sym">${sv(d)}<div dir="ltr">${f}</div>${a}</div>`).join('');
+let ok=0,n=0;
+function ask(){const t=S[Math.random()*S.length|0],o=[t];while(o.length<4){const x=S[Math.random()*S.length|0];if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
+ $('quiz').innerHTML=sv(t[2])+`<div>النقطة: ${ok}/${n}</div>`;
+ for(const x of o){const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{n++;ok+=x===t;$('quiz').innerHTML=sv(t[2])+`<p>${x===t?'✅ صحيح':'❌ خطأ'}: <b dir="ltr">${t[0]}</b> (${t[1]})</p>`;const nx=document.createElement('button');nx.textContent='التالي';nx.onclick=ask;$('quiz').append(nx)};$('quiz').append(b)}}
+ask();
+</script></body></html>
