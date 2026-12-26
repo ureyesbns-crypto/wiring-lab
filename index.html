@@ -17,11 +17,14 @@ svg text{font:700 10px Cairo,sans-serif;fill:#17212b;text-anchor:middle}
 #msg{background:var(--p);border-radius:10px;padding:8px 10px;margin:6px 0;line-height:1.7}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 #lex{background:var(--p);border-radius:10px;padding:8px;margin-top:8px;line-height:1.6}#lex summary{font-weight:700}#q{box-sizing:border-box;width:100%;margin-top:8px;padding:8px;font:inherit;border-radius:8px;border:1px solid #8d979f;background:var(--p);color:var(--t)}.lx{border-bottom:1px solid #8884;padding:4px 0}.lx p{margin:0;text-align:left}
+:root:root:root{--bg:#0d1626;--p:#172641;--t:#fff;color-scheme:dark}
+#chk{background:#ffc41f;color:#111;flex:1}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f2b705"><link rel="icon" href="icon-192.png"></head><body><main>
 <select id="list" aria-label="التمرين"></select>
-<svg id="S" viewBox="0 0 360 500"></svg>
+<svg id="S" viewBox="0 0 360 400"></svg>
+<nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button><button id="fault">🔧 أعطال</button><button id="exam">⏱ امتحان</button></nav>
 <div id="msg" aria-live="polite"></div>
-<nav><a href="panel.html" style="font:700 14px Cairo,sans-serif;border-radius:8px;padding:8px 10px;background:#1677ff;color:#fff;text-decoration:none">🧰 لوحتي الحرة</a> <a href="tools.html" style="font:700 14px Cairo,sans-serif;border-radius:8px;padding:8px 10px;background:#0f8a6c;color:#fff;text-decoration:none">🧮 حاسبة ورموز</a></nav><br><nav><button id="chk">تحقق</button><button id="undo">تراجع</button><button id="clr">مسح</button><button id="solb">الحل</button><button id="mute">🔊 الصوت</button><button id="fault">🔧 أعطال</button><button id="exam">⏱ امتحان</button></nav>
+
 <p><small>رسم مبسط للتعلم. لا تنفّذ على الشبكة دون كهربائي مؤهل.</small></p>
 <details id="lex"><summary>📖 القاموس · Lexique</summary><input id="q" type="search" placeholder="ابحث · Rechercher" aria-label="بحث" oninput="for(const e of document.querySelectorAll('.lx'))e.hidden=!e.textContent.toLowerCase().includes(this.value.toLowerCase())"><div class="lx"><p dir="ltr" lang="fr"><b>Disjoncteur divisionnaire (MCB)</b><br>Coupe automatiquement le circuit en cas de surcharge ou de court-circuit.</p><small>القاطع الآلي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Interrupteur différentiel</b><br>Protège les personnes en coupant le courant lorsqu’il détecte une fuite vers la terre.</p><small>القاطع التفاضلي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Parafoudre (SPD)</b><br>Protège l’installation contre les surtensions, notamment dues à la foudre.</p><small>مانع الصواعق</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Fusible</b><br>Élément qui fond pour interrompre un courant trop élevé.</p><small>المنصهر</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Interrupteur simple allumage</b><br>Commande un ou plusieurs points lumineux depuis un seul endroit.</p><small>مفتاح عادي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Double allumage</b><br>Commande deux circuits d’éclairage séparés depuis un seul endroit.</p><small>مفتاح مزدوج</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Va-et-vient</b><br>Commande un éclairage depuis deux endroits différents.</p><small>ذهاب وإياب</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Permutateur</b><br>Se place entre deux va-et-vient pour ajouter un point de commande.</p><small>العاكس</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Bouton-poussoir</b><br>Ferme le contact seulement pendant qu’on appuie dessus.</p><small>الزر الضاغط</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Télérupteur</b><br>Change d’état à chaque impulsion, commandé par plusieurs boutons-poussoirs.</p><small>التيليريبتور</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Minuterie</b><br>Allume l’éclairage puis l’éteint automatiquement après une durée réglée.</p><small>المينيتري</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Contacteur</b><br>Appareil commandé par une bobine qui ferme ou ouvre un circuit de puissance.</p><small>الكونتاكتور</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Relais thermique</b><br>Protège un moteur contre les surcharges.</p><small>المرحّل الحراري</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Prise de courant 2P+T</b><br>Permet de brancher un appareil avec la phase, le neutre et la terre.</p><small>المأخذ مع الأرضي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Phase (L)</b><br>Conducteur qui amène le courant.</p><small>الطور</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Neutre (N)</b><br>Conducteur de retour du courant, de couleur bleue.</p><small>المحايد</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Terre (PE)</b><br>Conducteur vert et jaune qui évacue les courants de défaut.</p><small>الأرضي</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Tableau électrique</b><br>Coffret qui regroupe les appareils de protection et de commande.</p><small>اللوحة الكهربائية</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Rail DIN</b><br>Barre métallique sur laquelle on fixe les appareils modulaires.</p><small>سكة DIN</small></div><div class="lx"><p dir="ltr" lang="fr"><b>Schéma développé</b><br>Représente le fonctionnement du circuit sans respecter la position réelle des appareils.</p><small>المخطط المفصل</small></div></details></main><script>
 // device: [type,id,row,name,terminals]
@@ -188,11 +191,11 @@ function draw(){const r=solve(W,st);T={};
  let g='<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5dade"/></linearGradient><linearGradient id="m" x2="0" y2="1"><stop stop-color="#eef1f3"/><stop offset=".5" stop-color="#9aa3ab"/><stop offset="1" stop-color="#c9ced3"/></linearGradient><radialGradient id="br" cx=".35" cy=".3"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#a87b1f"/></radialGradient><radialGradient id="gl" cx=".38" cy=".3"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9c8d3"/></radialGradient><radialGradient id="lit" cx=".5" cy=".5"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ffe04a"/><stop offset="1" stop-color="#f29f05"/></radialGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dy="3" stdDeviation="2.5" flood-opacity=".28"/></filter></defs>';
  for(const row of[0,1]){const ds=D.filter(d=>d[2]===row),units=ds.map(d=>Math.max(3,d[4].split(' ').length)),sum=units.reduce((a,b)=>a+b,0);let x=0;
   ds.forEach(([t,i,,name,terms],n)=>{const w=360*units[n]/sum,c=x+w/2,ts=terms.split(' ');x+=w;
-   if(['brk','cont','km','relay','tele','timer','psu'].includes(t))g+=R(c-w/2+2,row?428:44,w-4,20,'url(#m)',2);
-   g+=tx(c,row?488:14,name)+`<g data-d="${i}" filter="url(#sh)">${art(t,i,c,row?408:24,r)}</g>`;
-   ts.forEach((k,m)=>T[i+'.'+k]=[c+(m-(ts.length-1)/2)*Math.min(30,w/ts.length),row?382:112,row,t==='way'&&k==='C'?'L':(t==='tele'||t==='timer')&&(k==='1'||k==='2')?'1'+k:k])})}
+   if(['brk','cont','km','relay','tele','timer','psu'].includes(t))g+=R(c-w/2+2,row?328:44,w-4,20,'url(#m)',2);
+   g+=tx(c,row?388:14,name)+`<g data-d="${i}" filter="url(#sh)">${art(t,i,c,row?308:24,r)}</g>`;
+   ts.forEach((k,m)=>T[i+'.'+k]=[c+(m-(ts.length-1)/2)*Math.min(30,w/ts.length),row?282:112,row,t==='way'&&k==='C'?'L':(t==='tele'||t==='timer')&&(k==='1'||k==='2')?'1'+k:k])})}
  W.forEach((w,n)=>{const[x,y,a]=T[w[0]],[u,v,b]=T[w[1]],o=(n%7)*19;
-  const h=a===b?(a?352-o:142+o):y+(a?-60:60)+o/3,h2=a===b?h:v+(b?-60:60)-o/3;
+  const h=a===b?(a?252-o:142+o):y+(a?-60:60)+o/3,h2=a===b?h:v+(b?-60:60)-o/3;
   const col=r.find(w[0])===r.find('s.N')?'#1667c2':r.find(w[0])===r.find('s.PE')?'#1e8a46':['#a5492a','#c0392b','#7b3fa0','#d9730d'][n%4];
   const d=`M${x} ${y}C${x} ${h} ${u} ${h2} ${u} ${v}`;
   if(wrong.includes(n))g+=`<path d="${d}" fill="none" stroke="#ff1744" stroke-width="12" opacity=".55"/>`;
@@ -263,7 +266,7 @@ $('undo').onclick=()=>{W.pop();save();hint();draw()};
 $('clr').onclick=()=>{W=[];pick=null;save();hint();draw()};
 $('solb').onclick=()=>{W=sol();pick=null;save();draw();$('msg').textContent='هذا حل ممكن. شغّل الأجهزة لتفهمه.'};
 $('mute').onclick=e=>{mute^=1;e.target.textContent=mute?'🔇 صامت':'🔊 الصوت'};
-const cat=n=>/^دفتري/.test(n)?4:/^صناعة|كونتاكتور(?!.*(سخان|إنارة|جرس))/.test(n)&&!/^حديقة|مضخة الماء/.test(n)?2:/^حديقة|السطح|مضخة/.test(n)?1:/ذكي|كاشف|حساس|كاميرا|إنترفون|قفل|محول/.test(n)?3:0;
+const cat=n=>/^دفتري/.test(n)?4:/^صناعة|كونتاكتور بزر|كونتاكتور بمفتاحي/.test(n)?2:/^حديقة|السطح|مضخة/.test(n)?1:/ذكي|كاشف|حساس|كاميرا|إنترفون|قفل|محول/.test(n)?3:0;
 $('list').innerHTML=['🏠 المنزل','🌿 الحديقة والسطح','🏭 الصناعة','📱 سمارت والمراقبة','📘 دروسي'].map((g,c)=>`<optgroup label="${g}">`+X.map((x,n)=>cat(x[0])===c?`<option value="${n}">${x[0].replace(/^(حديقة|صناعة|دفتري): /,'')}</option>`:'').join('')+'</optgroup>').join('');
 $('list').onchange=e=>{if(exam)endExam();load(+e.target.value)};load(0);
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script><div id="home"><div class="hw">
@@ -304,10 +307,32 @@ function show(){const home=!location.hash;$('home').hidden=!home;
  $('prog').textContent=`أنجزت ${done.length} من ${X.length} تمريناً · أيام المواظبة: ${st.n}`;
  document.querySelectorAll('#dock>*').forEach((e,i)=>e.className=i===(home?0:1)?'on':'');
  if(location.hash==='#lex'){$('lex').open=true;$('lex').scrollIntoView()}}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;location.hash=g==='home'?'':g});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;location.hash=g==='home'?'':g==='ex'?'list':g});
 $('resume').onclick=()=>{open(last);location.hash='ex'};
 $('list').addEventListener('change',()=>{last=ex;put('last',last)});
 $('chk').addEventListener('click',()=>{if($('msg').textContent.startsWith('✅')&&!done.includes(ex)){done.push(ex);put('done',done)}last=ex;put('last',last)});
 addEventListener('hashchange',show);open(last);show()})();
+</script>
+<div id="pick" hidden><div class="hw"><h2>التمارين</h2><input id="find" type="search" placeholder="ابحث · Rechercher" aria-label="بحث"><div id="cats"></div><div id="items"></div></div></div>
+<style>#pick{position:fixed;inset:0;background:#0d1626;color:#fff;overflow:auto;z-index:4;padding:env(safe-area-inset-top,0) 0 90px}#pick[hidden]{display:none}
+#find{box-sizing:border-box;width:100%;padding:12px;border-radius:14px;border:1px solid #ffffff22;background:#172641;color:#fff;font:inherit}
+#cats{display:flex;gap:6px;overflow-x:auto;margin:10px 0}#cats button{white-space:nowrap;background:#172641;color:#fff}#cats .on{background:#ffc41f;color:#111}
+.it{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:#172641;color:#fff;border-radius:14px;padding:12px;margin-bottom:8px}
+.it>i{font-style:normal;font-size:24px}.it div{flex:1}.it small{display:block;color:#a9b8d0;font-size:12px;font-weight:400}.it em{font-style:normal;color:#ffc41f;font-size:12px}
+#name{width:100%;text-align:right;margin-bottom:6px}</style>
+<script>
+(()=>{const $=i=>document.getElementById(i),FR={sw:'Interrupteur',dsw:'Double allumage',way:'Va-et-vient',inv:'Permutateur',push:'Bouton-poussoir',tele:'Télérupteur',timer:'Minuterie',lamp:'Lampe',lpe:'Lampe',sock:'Prise',bell:'Sonnette',fan:'Ventilateur',heat:'Chauffage',smart:'Module intelligent',brk:'Disjoncteur',km:'Contacteur',cont:'Contacteur',motor:'Moteur',cam:'Caméra',psu:'Alimentation',lock:'Gâche',mon:'Interphone',fuse:'Fusible',sel:'Sélecteur',float:'Flotteur',relay:'Relais thermique'};
+let cat=-1;const groups=[...$('list').querySelectorAll('optgroup')].map(g=>[g.label,[...g.children].map(o=>+o.value)]);
+function draw(){let done=[];try{done=JSON.parse(localStorage.getItem('done'))||[]}catch(_){}
+ $('cats').innerHTML='';['الكل',...groups.map(g=>g[0])].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className=i-1===cat?'on':'';b.onclick=()=>{cat=i-1;draw()};$('cats').append(b)});
+ $('items').innerHTML='';const q=$('find').value.trim().toLowerCase();
+ groups.forEach(([g,ids],c)=>{if(cat>=0&&c!==cat)return;for(const n of ids){const D=X[n][1],full=X[n][0].replace(/^(حديقة|صناعة|دفتري): /,''),ar=full.replace(/\s*\([A-Za-z][^)]*\)/,''),m=full.match(/\(([A-Za-z][^)]*)\)/),fr=m?m[1]:[...new Set(D.map(d=>FR[d[0]]).filter(Boolean))].join(' · ');
+  if(q&&!(ar+' '+fr).toLowerCase().includes(q))continue;const b=document.createElement('button');b.className='it';
+  b.innerHTML=`<i>${g.split(' ')[0]}</i><div>${ar}<small dir="ltr">${fr}</small><em>${'★'.repeat(D.length<4?1:D.length<6?2:3)}</em></div><i>${done.includes(n)?'✅':''}</i>`;
+  b.onclick=()=>{$('list').value=n;$('list').dispatchEvent(new Event('change'));location.hash='ex'};$('items').append(b)}})}
+$('find').oninput=draw;
+const nm=document.createElement('button');nm.id='name';$('list').before(nm);$('list').hidden=true;nm.onclick=()=>location.hash='list';
+function show(){$('pick').hidden=location.hash!=='#list';if(!$('pick').hidden)draw();nm.textContent='☰ '+X[ex][0].replace(/^(حديقة|صناعة|دفتري): /,'')}
+addEventListener('hashchange',show);$('S').addEventListener('click',show);show()})();
 </script>
 </body></html>

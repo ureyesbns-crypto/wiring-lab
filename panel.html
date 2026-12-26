@@ -18,6 +18,8 @@ svg text{font:700 9px system-ui,sans-serif;fill:#17212b;text-anchor:middle}
 #pal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px}.card svg{height:70px;width:100%;background:none}.card small{font-weight:400;font-size:11px}
 #wrap svg{margin:0 auto}#wrap{overflow:auto;max-height:75vh;border-radius:12px;direction:ltr}
 .bar{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}.bar>*{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:9px}.i{width:20px!important;height:20px;background:none!important;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bar .on{background:#1677ff;color:#fff}#chips{flex-wrap:nowrap;overflow-x:auto}.chip{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;min-width:48px;padding:5px;border:2px solid transparent}.chip.on{background:var(--p);color:var(--t);border-color:#1677ff}.chip i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0004}
+:root:root:root{--bg:#0d1626;--p:#172641;--t:#fff;color-scheme:dark}
+#chips{color:var(--t)}
 </style></head><body><main>
 <nav class="bar"><a id="back" href="index.html"></a><button id="undo"></button><button id="clr"></button><button id="run"></button><button id="zin"></button><button id="zout"></button><button id="lock"></button><button id="png"></button><button id="pdf"></button></nav>
 <nav><button id="left">◀</button><button id="right">▶</button><select id="amp" aria-label="العيار"></select><button id="dup">نسخ</button><button id="del">حذف</button><button id="less">نقاط −</button><button id="more">نقاط +</button></nav>
@@ -29,7 +31,7 @@ svg text{font:700 9px system-ui,sans-serif;fill:#17212b;text-anchor:middle}
 
 <div id="msg" aria-live="polite"></div>
 <nav id="tabs"></nav><div id="pal"></div><p><small>KNX هنا للتعرف على التوصيل فقط؛ برمجته الفعلية تتم ببرنامج ETS.</small></p>
-</main><script>
+</main><nav id="dock"><a href="index.html" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>الرئيسية</span></a><a href="index.html#list" class=""><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span>التمارين</span></a><a href="panel.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 12h16M8 6v3M12 6v3M16 6v3M8 15v3M12 15v3"/></svg><span>اللوحة</span></a><a href="tools.html" class=""><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>الأدوات</span></a></nav><style>body{padding-bottom:74px}#dock{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:#0a111e;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0))}#dock a{display:flex;flex-direction:column;align-items:center;background:none;border:0;border-radius:0;color:#a9b8d0;font:700 11px Cairo,sans-serif;text-decoration:none;padding:4px}#dock svg{width:24px;height:24px;background:none;fill:none;stroke:currentColor;stroke-width:1.8}#dock a.on{color:#ffc41f}</style><script>
 // name, modules, poles, category, picture, beginner hint
 const K={m1:['MCB 1P',1,1,0,'br','يحمي سلك الطور'],m2:['MCB 2P',2,2,0,'br','يقطع الطور والمحايد'],m3:['MCB 3P',3,3,0,'br','ثلاثي الأطوار'],m4:['MCB 4P',4,4,0,'br','3 أطوار + محايد'],
 d2:['تفاضلي 2P',2,2,0,'rcd','يحمي الأشخاص'],d4:['تفاضلي 4P',4,4,0,'rcd','للثلاثي الأطوار'],s1:['SPD 1P',1,1,0,'spd','ضد الصواعق'],s3:['SPD 3P',3,3,0,'spd','صواعق ثلاثي'],mp:['قاطع محرك',3,3,0,'mot','يحمي المحرك'],
@@ -61,7 +63,7 @@ function art(t,x,y,w,amp,on,d={}){const[, , ,,pic]=K[t],c=x+w/2,T=(a,b,v)=>`<tex
  if(pic==='fld'){const v=live[d.id],P=(p,f,st='#66727c',sw=1)=>`<path d="${p}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
   let g=R(x+2.5,y+4,w-3,100,'#0002',8,'none')+R(x+1,y,w-2,102,t==='sup'?'url(#dk)':'url(#pl)',8,on?'#1677ff':'#8d979f');
   if(t==='sup')g+=R(c-24,y+28,48,62,'url(#pl)',4)+R(c-24,y+28,48,11,'#c0392b',3)+R(c-18,y+44,36,14,'#1d2429',2)+`<text x="${c}" y="${y+54}" style="fill:#5dff8a">220 V~</text>`+R(c-12,y+63,24,22,'#323b44',3)+R(c-8,y+65,16,10,'#e8741e',2);
-  else if(t==='lamp')g+=(v?C(c,y+52,31,'url(#gw)'):'')+P(`M${c-9} ${y+68}C${c-10} ${y+60} ${c-19} ${y+57} ${c-19} ${y+44}a19 19 0 0 1 38 0C${c+19} ${y+57} ${c+10} ${y+60} ${c+9} ${y+68}Z`,v?'url(#on)':'url(#gl)')+P(`M${c-5} ${y+68}l-3-22 4 4 4-5 4 5 4-4-3 22`,'none',v?'#d35400':'#7d6a4a')+R(c-10,y+67,20,17,'url(#mt)',3)+P(`M${c-10} ${y+72}l20 3M${c-10} ${y+78}l20 3`,'none')+R(c-4,y+84,8,4,'#444',2);
+  else if(t==='lamp')g+=(v?`<circle cx="${c}" cy="${y+52}" r="31" fill="url(#gw)"/>`:'')+P(`M${c-9} ${y+68}C${c-10} ${y+60} ${c-19} ${y+57} ${c-19} ${y+44}a19 19 0 0 1 38 0C${c+19} ${y+57} ${c+10} ${y+60} ${c+9} ${y+68}Z`,v?'url(#on)':'url(#gl)')+P(`M${c-5} ${y+68}l-3-22 4 4 4-5 4 5 4-4-3 22`,'none',v?'#d35400':'#7d6a4a')+R(c-10,y+67,20,17,'url(#mt)',3)+P(`M${c-10} ${y+72}l20 3M${c-10} ${y+78}l20 3`,'none')+R(c-4,y+84,8,4,'#444',2);
   else if(t==='sk2')g+=R(c-23,y+33,46,54,'url(#pl)',6)+C(c,y+60,20,'url(#rc)')+C(c-8,y+61,4,'#161a1d')+C(c+8,y+61,4,'#161a1d')+C(c,y+46,3.5,'url(#br)')+(v?C(x+w-9,y+95,3,'#2ecc71'):'');
   else if(t==='bell')g+=R(c-13,y+68,26,18,'#39424a',3)+P(`M${c-21} ${y+68}a21 24 0 0 1 42 0Z`,'url(#br)','#6b4e12')+C(c,y+43,4,'url(#mt)')+C(c+(v?7:0),y+77,4,'url(#mt)')+(v?P(`M${c-26} ${y+48}q-5 10 0 20M${c+26} ${y+48}q5 10 0 20`,'none','#e67e22',2):'');
   else if(t==='shut'){const h=[52,30,8][d.p||0];g+=R(c-30,y+28,60,64,'url(#mt)',3)+R(c-26,y+38,52,52,'url(#sky)',1);for(let k=0;k<h-3;k+=6)g+=R(c-26,y+38+k,52,6,'url(#sl)',1,'#6d5f4e');g+=R(c-30,y+28,60,11,'url(#pl)',3)+`<text x="${c}" y="${y+100}">${v==1?'▲':v==2?'▼':''}</text>`}
@@ -73,7 +75,7 @@ function art(t,x,y,w,amp,on,d={}){const[, , ,,pic]=K[t],c=x+w/2,T=(a,b,v)=>`<tex
  let g=R(x,y,w,102,'#f4f5f6',3,on?'#1677ff':'#59636c');
  g+=`<rect x="${x}" y="${y+24}" width="${w}" height="5" fill="${pic==='kx'?'#159c3b':'#d33'}"/>`;
  for(let i=1;i<K[t][1];i++)g+=`<path d="M${x+i*w/K[t][1]} ${y}v24M${x+i*w/K[t][1]} ${y+78}v24" stroke="#aab1b7"/>`;
- g+=`<text x="${c}" y="${y+76}" style="font-size:5.5px">${pic==='br'?'230/400V~':pic==='rcd'?'IΔn 0.03A':pic==='kx'?'29V⎓ bus':'230V~'}</text>`;
+ g+=`<text x="${c}" y="${y+76}" style="font-size:5.5px">${pic==='br'?'230/400V~':pic==='rcd'?'':pic==='kx'?'29V bus':'230V~'}</text>`;
  if(pic==='br'||pic==='rcd')g+='';
  if(pic==='br'||pic==='rcd')g+=R(x+4,y+45,w-8,24,'#d7dbdf')+R(x+6,y+47,w-12,11,'#2b3138')+`<text x="${c}" y="${y+55}" style="fill:#fff;font-size:6px">I ON</text>`+T(c,y+39,pic==='br'?'C'+amp:amp+'A')+(d.on===0?`<text x="${c}" y="${y+67}" style="fill:#d33">OFF</text>`:'')+(pic==='rcd'?R(x+w-17,y+72,13,9,'#f2b705')+T(c-5,y+80,'30mA'):'');
  else if(pic==='spd')g+=R(c-7,y+40,14,30,'#e9ecef')+R(c-3,y+56,6,10,'#2e9e4f')+T(c,y+51,'⚡');
@@ -84,7 +86,7 @@ function art(t,x,y,w,amp,on,d={}){const[, , ,,pic]=K[t],c=x+w/2,T=(a,b,v)=>`<tex
  else if(pic==='sock')g+=`<circle cx="${c}" cy="${y+55}" r="20" fill="#dfe3e6" stroke="#555"/><circle cx="${c-8}" cy="${y+55}" r="3.5"/><circle cx="${c+8}" cy="${y+55}" r="3.5"/>`;
  else if(pic==='meter')g+=R(x+10,y+42,w-20,20,'#222')+`<text x="${c}" y="${y+56}" style="fill:#fff">00718 kWh</text>`;
  else if(pic==='chg')g+=R(x+8,y+40,w-16,32,'#4a525a')+R(c-4,y+43,8,26,'#111')+`<text x="${c-22}" y="${y+60}" style="fill:#fff">I</text><text x="${c+22}" y="${y+60}" style="fill:#fff">II</text>`;
- else g+=T(c,y+42,'KNX')+`<circle cx="${x+9}" cy="${y+48}" r="3" fill="#2ecc71"/><circle cx="${x+9}" cy="${y+59}" r="3" fill="#e74c3c"/>`+R(x+4,y+68,w-8,7,'#d7dbdf');
+ else g+=T(c,y+42,'KNX')+`<circle cx="${x+9}" cy="${y+48}" r="3" fill="#2ecc71"/><circle cx="${x+9}" cy="${y+59}" r="3" fill="#e74c3c"/>`;
  return g}
 // insulated conductor: shadow, rounded sheath, earth stripes, crimped ferrules
 // right-angle route with rounded corners
@@ -193,7 +195,7 @@ function pdf(jpg,w,h){const ph=Math.round(595*h/w),draw=`q 595 0 0 ${ph} 0 0 cm 
 $('pdf').onclick=()=>picture(c=>{const j=Uint8Array.from(atob(c.toDataURL('image/jpeg',.92).split(',')[1]),a=>a.charCodeAt(0));give(new Blob(pdf(j,c.width,c.height),{type:'application/pdf'}),'panel.pdf')});
 const I={back:'M5 12h14M13 6l6 6-6 6',undo:'M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10',clr:'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13',run:'M7 4l13 8-13 8z',stop:'M6 6h12v12H6z',zin:'M10 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14M15 15l6 6M7 10h6M10 7v6',zout:'M10 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14M15 15l6 6M7 10h6',lock:'M6 11h12v10H6zM9 11V7a3.5 3.5 0 0 1 7-1',locked:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',png:'M4 5h16v14H4zM4 17l5-6 4 4 3-3 4 5M15 9h.01',pdf:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'};
 const ic=(id,n,l)=>{$(id).innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="${I[n]}"/></svg><span>${l}</span>`};
-[['back','التمارين'],['undo','تراجع'],['clr','مسح'],['run','تشغيل'],['zin','تكبير'],['zout','تصغير'],['lock','قفل'],['png','صورة'],['pdf','PDF']].forEach(([n,l])=>ic(n,n,l));
+[['back','الرئيسية'],['undo','تراجع'],['clr','مسح'],['run','تشغيل'],['zin','تكبير'],['zout','تصغير'],['lock','قفل'],['png','صورة'],['pdf','PDF']].forEach(([n,l])=>ic(n,n,l));
 // wire colour chips
 function chips(){$('chips').innerHTML='';for(const o of[['#a5492a','طور L1'],['#222','طور L2'],['#8a8f94','طور L3'],['#1667c2','محايد'],['#2e9e4f','أرضي'],['#c0392b','أحمر'],['#e67e22','برتقالي'],['#7b3fa0','بنفسجي'],['#f1c40f','أصفر'],['#159c3b','KNX']]){
  const b=document.createElement('button');b.className='chip'+($('col').value===o[0]?' on':'');b.innerHTML=`<i style="background:${o[0]==='#2e9e4f'?'repeating-linear-gradient(45deg,#2e9e4f 0 5px,#f4d21f 5px 9px)':o[0]}"></i>${o[1]}`;b.onclick=()=>{$('col').value=o[0];chips()};$('chips').append(b)}}
