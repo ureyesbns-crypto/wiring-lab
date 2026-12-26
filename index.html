@@ -266,4 +266,48 @@ $('mute').onclick=e=>{mute^=1;e.target.textContent=mute?'🔇 صامت':'🔊 ا
 const cat=n=>/^دفتري/.test(n)?4:/^صناعة|كونتاكتور(?!.*(سخان|إنارة|جرس))/.test(n)&&!/^حديقة|مضخة الماء/.test(n)?2:/^حديقة|السطح|مضخة/.test(n)?1:/ذكي|كاشف|حساس|كاميرا|إنترفون|قفل|محول/.test(n)?3:0;
 $('list').innerHTML=['🏠 المنزل','🌿 الحديقة والسطح','🏭 الصناعة','📱 سمارت والمراقبة','📘 دروسي'].map((g,c)=>`<optgroup label="${g}">`+X.map((x,n)=>cat(x[0])===c?`<option value="${n}">${x[0].replace(/^(حديقة|صناعة|دفتري): /,'')}</option>`:'').join('')+'</optgroup>').join('');
 $('list').onchange=e=>{if(exam)endExam();load(+e.target.value)};load(0);
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script><div id="home"><div class="hw">
+<header><svg viewBox="0 0 24 24" class="bolt"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><div><h1>ورشة الكهرباء</h1><small>تعلّم التوصيل بيدك</small></div></header>
+<button class="go" id="resume"><small>أكمل من حيث توقفت</small><b id="rname"></b><i><u id="bar"></u></i><small id="prog"></small></button>
+<div class="cards"><button data-go="ex"></button><a href="panel.html"></a><a href="tools.html"></a><button data-go="lex"></button></div>
+</div></div>
+<nav id="dock"><button data-go="home"></button><button data-go="ex"></button><a href="panel.html"></a><a href="tools.html"></a></nav>
+<style>
+#home{position:fixed;inset:0;background:#0d1626;color:#fff;overflow:auto;z-index:5;padding:env(safe-area-inset-top,0) 0 90px}
+#home[hidden]{display:none}.hw{max-width:520px;margin:auto;padding:16px}
+#home header{display:flex;gap:10px;align-items:center}#home h1{margin:0;font-size:24px}#home small{color:#a9b8d0;font-size:13px}
+.bolt{width:44px;height:44px;fill:#ffc41f;background:#1a2942;border-radius:14px;padding:6px;box-sizing:border-box}
+.go{display:block;width:100%;text-align:right;background:linear-gradient(135deg,#21355a,#172641);border:1px solid #ffc41f66;border-radius:18px;padding:16px;margin:18px 0;color:#fff}
+.go b{display:block;font-size:19px;margin:4px 0 12px}.go i{display:block;height:8px;border-radius:4px;background:#0006;margin-bottom:6px}.go u{display:block;height:8px;border-radius:4px;background:#ffc41f}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards>*{display:flex;flex-direction:column;align-items:center;gap:8px;background:#172641;color:#fff;border:1px solid #ffffff14;border-radius:18px;padding:20px 8px;font:700 16px Cairo,sans-serif;text-decoration:none}
+.cards svg{width:42px;height:42px;stroke:#ffc41f}
+#home svg:not(.bolt),#dock svg{background:none;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dock{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#0a111e;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0))}
+#dock>*{display:flex;flex-direction:column;align-items:center;background:none;color:#a9b8d0;border:0;font:700 11px Cairo,sans-serif;text-decoration:none;padding:4px}
+#dock svg{width:24px;height:24px;stroke:currentColor}#dock .on{color:#ffc41f}
+body{padding-bottom:74px}
+</style>
+<script>
+(()=>{const P={home:'M3 11l9-8 9 8M5 10v10h14V10',ex:'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',panel:'M4 3h16v18H4zM4 12h16M8 6v3M12 6v3M16 6v3M8 15v3M12 15v3',tools:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',lex:'M4 5a3 3 0 0 1 3-2h13v16H7a3 3 0 0 0-3 2zM8 7h8'};
+const ic=(n,l)=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg><span>${l}</span>`;
+const fill=(q,a)=>document.querySelectorAll(q).forEach((e,i)=>e.innerHTML=ic(...a[i]));
+fill('.cards>*',[['ex','التمارين'],['panel','لوحتي'],['tools','الحاسبة والرموز'],['lex','القاموس']]);
+fill('#dock>*',[['home','الرئيسية'],['ex','التمارين'],['panel','اللوحة'],['tools','الأدوات']]);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const $=i=>document.getElementById(i),open=n=>{$('list').value=n;load(n)};
+let done=get('done',[]),last=get('last',0);if(!X[last])last=0;
+const today=new Date().toDateString();let st=get('streak',{d:'',n:0});
+if(st.d!==today){st={d:today,n:st.d===new Date(Date.now()-864e5).toDateString()?st.n+1:1};put('streak',st)}
+function show(){const home=!location.hash;$('home').hidden=!home;
+ $('rname').textContent=X[last][0].replace(/^(حديقة|صناعة|دفتري): /,'');$('bar').style.width=done.length/X.length*100+'%';
+ $('prog').textContent=`أنجزت ${done.length} من ${X.length} تمريناً · أيام المواظبة: ${st.n}`;
+ document.querySelectorAll('#dock>*').forEach((e,i)=>e.className=i===(home?0:1)?'on':'');
+ if(location.hash==='#lex'){$('lex').open=true;$('lex').scrollIntoView()}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;location.hash=g==='home'?'':g});
+$('resume').onclick=()=>{open(last);location.hash='ex'};
+$('list').addEventListener('change',()=>{last=ex;put('last',last)});
+$('chk').addEventListener('click',()=>{if($('msg').textContent.startsWith('✅')&&!done.includes(ex)){done.push(ex);put('done',done)}last=ex;put('last',last)});
+addEventListener('hashchange',show);open(last);show()})();
+</script>
+</body></html>
